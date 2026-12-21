@@ -1,0 +1,8 @@
+{
+  "name": "shrift-po-delu-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Шрифт по делу — интерактивный подбор шрифтовых пар с кириллицей",
+  "scripts": {"start": "python3 -m http.server 4173 --bind 127.0.0.1", "test": "node --test tests/data.test.js"}
+}

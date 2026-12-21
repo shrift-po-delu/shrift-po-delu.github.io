@@ -1,0 +1,355 @@
+[
+  {
+    "family": "Prata",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/prata/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin"
+    ]
+  },
+  {
+    "family": "Onest",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/onest/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Unbounded",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/unbounded/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Golos Text",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/golostext/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Oswald",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "PT Sans",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ptsans/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Lora",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/lora/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Rubik",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/rubik/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Russo One",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/russoone/OFL.txt",
+    "subsets": [
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Commissioner",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/commissioner/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Marck Script",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/marckscript/OFL.txt",
+    "subsets": [
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Nunito Sans",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/nunitosans/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Literata",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/literata/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "IBM Plex Sans",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Montserrat Alternates",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserratalternates/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Source Sans 3",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/sourcesans3/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Yeseva One",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/yesevaone/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Fira Sans",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/firasans/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Cormorant Garamond",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Inter",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Raleway",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/raleway/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "PT Serif",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ptserif/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Caveat",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Noto Sans",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosans/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Vollkorn",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/vollkorn/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Ubuntu",
+    "license": "UFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ufl/ubuntu/UFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Oranienbaum",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/oranienbaum/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Geologica",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/geologica/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Neucha",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/neucha/OFL.txt",
+    "subsets": [
+      "cyrillic",
+      "latin"
+    ]
+  },
+  {
+    "family": "Jost",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/jost/OFL.txt",
+    "subsets": [
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Manrope",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/OFL.txt",
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin",
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin",
+      "cyrillic-ext",
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  },
+  {
+    "family": "Playfair Display",
+    "license": "OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/OFL.txt",
+    "subsets": [
+      "cyrillic",
+      "latin-ext",
+      "latin"
+    ]
+  }
+]
