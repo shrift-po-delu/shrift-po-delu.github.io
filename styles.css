@@ -79,6 +79,14 @@ input,textarea,select{width:100%;border:1px solid #8da7b7;border-radius:0;color:
 input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #244fda1a}
 textarea{resize:vertical;min-height:104px}
 select{cursor:pointer;padding-right:32px}
+#preview-pair{
+  appearance:none;
+  padding-right:48px;
+  background:var(--white) url("./assets/images/chevron.svg") no-repeat right 14px center / 16px 16px;
+}
+@media(forced-colors:active){
+  #preview-pair{appearance:auto;background-image:none}
+}
 
 /* Native scroll-snap carousel. Scale follows each card's distance from centre. */
 .carousel{--card-width:420px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;margin-top:4px;touch-action:pan-x pan-y;outline-offset:-5px!important}
