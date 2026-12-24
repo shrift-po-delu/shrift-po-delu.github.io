@@ -239,7 +239,10 @@ function selectPair(id){
   $('#why-sample').textContent=selectedPair.text;
   updateLicenses(selectedPair);applyText(false);$('#preview-status').textContent=`Выбрана пара ${selectedPair.head} + ${selectedPair.body}.`;
 }
-function updateSize(){const px=Number($('#font-size').value);$('#font-size-value').textContent=px+' px';$('#preview-head').style.fontSize=px+'px';}
+let customSize = false;
+function updateSize(){
+  if(!customSize) $('#font-size').value = innerWidth<701 ? Math.min(56,Math.floor(innerWidth*.12)) : 72;
+  const px=Number($('#font-size').value);$('#font-size-value').textContent=px+' px';$('#preview-head').style.fontSize=px+'px';}
 function applyText(announce=true){
   $('#preview-head').textContent=$('#headline-input').value||'Ваш заголовок';$('#preview-body').textContent=$('#body-input').value||'Ваш основной текст';updateSize();
   if(!reduceMotion.matches){const box=$('.preview-type');box.classList.remove('preview-flash');void box.offsetWidth;box.classList.add('preview-flash');}
@@ -248,7 +251,7 @@ function applyText(announce=true){
 pairs.forEach(pair=>{const option=el('option','',`${pair.head} + ${pair.body}`);option.value=pair.id;$('#preview-pair').append(option);});
 $('#preview-pair').addEventListener('change',event=>selectPair(event.target.value));
 $('#try-form').addEventListener('submit',event=>{event.preventDefault();applyText();if(innerWidth<1001)$('#preview').scrollIntoView({behavior:smooth(),block:'center'});});
-$('#font-size').addEventListener('input',updateSize);
+$('#font-size').addEventListener('input',()=>{customSize=true;updateSize();});
 $('#next-preview').addEventListener('click',()=>selectPair(pairs[(pairs.indexOf(selectedPair)+1)%pairs.length].id));
 $('#preview-theme').addEventListener('click',()=>{const light=$('#preview').classList.toggle('is-light');$('#preview-theme').setAttribute('aria-label',light?'Включить тёмный фон примерки':'Включить светлый фон примерки');});
 
@@ -286,6 +289,7 @@ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entr
 if(!reduceMotion.matches)document.body.classList.add('motion-enabled');
 document.querySelectorAll('.reveal').forEach(node=>observer.observe(node));
 reduceMotion.addEventListener('change',()=>{document.body.classList.toggle('motion-enabled',!reduceMotion.matches);updateScroll();});
+
 
 renderCards(1);renderCatalog();selectPair(pairs[0].id);updateScroll();
 
