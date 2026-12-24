@@ -31,64 +31,70 @@
       <div class="container hero-content">
         <h1 id="hero-title"><span>Шрифт под</span><span>вашу задачу</span></h1>
         <p>Подберите шрифтовую пару с кириллицей<br class="desktop-break"> и проверьте её на своём тексте.</p>
-        <div class="hero-actions"><a class="button button-blue" href="#pairs">Подобрать пару <span aria-hidden="true">↗</span></a><a class="button" href="#catalog">Найти шрифт <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-actions"><a class="button button-blue" href="#pairs">Подобрать пару</a><a class="button" href="#catalog">Найти шрифт</a></div>
       </div>
       <span class="hero-letter" aria-hidden="true">Ш</span>
-      <div class="hero-bottom container"><span>Кириллица <i>/</i> Латиница</span><a href="#how" aria-label="Узнать, как работает сервис">Листайте ниже <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-bottom container"><a href="#how" aria-label="Узнать, как работает сервис">Листайте вниз</a></div>
     </section>
 
     <section class="steps container" id="how" aria-label="Как работает сервис">
-      <a class="step reveal" href="#pairs"><span class="step-number">01</span><h2>Выберите пару</h2><p>По задаче или названию</p><span class="step-arrow" aria-hidden="true">↗</span></a>
-      <a class="step reveal" href="#tryon"><span class="step-number">02</span><h2>Примерьте текст</h2><p>На примере своего проекта</p><span class="step-arrow" aria-hidden="true">↗</span></a>
-      <a class="step reveal" href="#licenses"><span class="step-number">03</span><h2>Проверьте права</h2><p>По лицензии каждого шрифта</p><span class="step-arrow" aria-hidden="true">↗</span></a>
+      <a class="step reveal" href="#pairs"><span class="step-number">01</span><h2>Выберите пару</h2><p>По задаче или названию</p></a>
+      <a class="step reveal" href="#tryon"><span class="step-number">02</span><h2>Примерьте текст</h2><p>На примере своего проекта</p></a>
+      <a class="step reveal" href="#licenses"><span class="step-number">03</span><h2>Проверьте права</h2><p>По лицензии каждого шрифта</p></a>
     </section>
 
     <section class="pair-section section" id="pairs" aria-labelledby="pairs-title">
-      <div class="container"><div class="section-heading reveal"><p class="eyebrow">Подбор пар <span>/ 15 сочетаний</span></p><h2 id="pairs-title">Найдите своё сочетание</h2><p class="intro">Выберите готовую пару или уточните параметры проекта.</p></div>
-        <details class="parameters reveal" id="parameters"><summary><span>Уточнить параметры <small id="filter-summary">Необязательно</small></span><img src="./assets/images/chevron.svg" alt="" width="24" height="24"></summary>
-          <form id="filter-form" class="filter-form">
-            <label>01 <span>Для какого проекта?</span><select name="project"><option value="">Любой проект</option><option>Плакат</option><option>Сайт</option><option>Презентация</option><option>Журнал</option><option>Бренд</option></select></label>
-            <label>02 <span>Какое настроение?</span><select name="mood"><option value="">Любое настроение</option><option>Спокойное</option><option>Серьёзное</option><option>Игривое</option><option>Смелое</option><option>Элегантное</option></select></label>
-            <label>03 <span>Где будет работать шрифт?</span><select name="role"><option value="">Заголовок и основной текст</option><option>Только заголовок</option><option>Только основной текст</option></select></label>
-            <label>04 <span>Какой характер букв ближе?</span><select name="shape"><option value="">Любая форма</option><option>С засечками</option><option>Без засечек</option><option>Рукописный</option></select></label>
-            <label>05 <span>Какой контраст нужен?</span><select name="contrast"><option value="">Любой контраст</option><option>Выраженный</option><option>Мягкий</option></select></label>
-            <label>06 <span>Для кого проект?</span><select name="audience"><option value="">Любая аудитория</option><option>Широкая</option><option>Молодёжная</option><option>Взрослая</option></select></label>
-            <div class="filter-actions"><button class="button button-dark" type="submit">Показать подходящие пары <span aria-hidden="true">↗</span></button><button class="text-button" type="reset">Сбросить</button></div>
-          </form>
-        </details>
-        <p class="selection-note" id="selection-note" aria-live="polite">Листайте сочетания. Центральная карточка — в фокусе.</p>
+      <div class="container"><div class="section-heading reveal"><h2 id="pairs-title">Найдите своё сочетание</h2><p class="intro">Выберите готовую пару или ответьте на шесть вопросов о проекте.</p></div>
+        <button class="button button-blue reveal" id="start" aria-haspopup="dialog">Подобрать по назначению</button>
+        <dialog id="wizard" aria-labelledby="question">
+          <div class="quiz">
+            <div class="quiz-bar"><span id="progress"></span><button id="dismiss" aria-label="Закрыть подбор">×</button></div>
+            <div class="meter"><div></div></div>
+            <div id="stage">
+              <h2 tabindex="-1" id="question"></h2>
+              <div id="options" role="group" aria-labelledby="question"></div>
+            </div>
+            <div class="quiz-actions"><button class="button" id="back">Назад</button><button class="button button-blue" id="next">Далее</button></div>
+          </div>
+        </dialog>
       </div>
       <div class="carousel" id="pair-carousel" role="region" aria-roledescription="карусель" aria-label="15 шрифтовых пар" tabindex="0"><div class="carousel-track" id="pair-track"></div></div>
-      <div class="container carousel-controls"><div class="carousel-arrows"><button class="icon-button" id="pair-prev" aria-label="Предыдущая пара">←</button><button class="icon-button" id="pair-next" aria-label="Следующая пара">→</button><span class="carousel-hint">Листайте или тяните</span></div><div class="carousel-position"><span id="pair-counter" aria-live="polite">01 / 15</span><div class="carousel-meter" aria-hidden="true"><span id="pair-progress"></span></div></div></div>
+      <div class="container carousel-controls"><div class="carousel-position"><span id="pair-counter" aria-live="polite">01 / 15</span><div class="carousel-meter" aria-hidden="true"><span id="pair-progress"></span></div></div></div>
       <noscript><p class="container">Для подбора и примерки включите JavaScript. <a href="https://fonts.google.com/">Открыть каталог Google Fonts</a>.</p></noscript>
     </section>
 
     <section class="catalog-section section dark" id="catalog" aria-labelledby="catalog-title"><div class="container catalog-layout">
       <div class="catalog-content"><div class="section-heading reveal"><p class="eyebrow">Каталог</p><h2 id="catalog-title">Знаете название?<br>Найдите шрифт</h2></div>
-        <form class="search-form reveal" id="search-form" role="search"><label class="sr-only" for="font-search">Название шрифта</label><input id="font-search" type="search" placeholder="Введите название шрифта" autocomplete="off" class="ym-hide-content ym-disable-keys"><button class="button button-blue" type="submit">Найти <span aria-hidden="true">↗</span></button></form>
-        <p class="catalog-status" id="search-status" role="status">Попробуйте Yeseva One, Lora или Golos Text</p><div class="catalog-results" id="catalog-results"></div><button class="text-button light-text" id="catalog-more">Показать все 30 шрифтов <span aria-hidden="true">↓</span></button>
+        <form class="search-form reveal" id="search-form" role="search"><label class="sr-only" for="font-search">Название шрифта</label><input id="font-search" type="search" placeholder="Введите название шрифта" autocomplete="off" class="ym-hide-content ym-disable-keys"><button class="button button-blue" type="submit">Найти</button></form>
+        <p class="catalog-status" id="search-status" role="status"></p><div class="catalog-results" id="catalog-results"></div><button class="text-button light-text" id="catalog-more">Показать все 30 шрифтов</button>
       </div><div class="catalog-art art-panel reveal"><img src="./assets/images/ice.png" alt="Фактура голубого льда" loading="lazy" width="1024" height="1536"><span class="art-letter" aria-hidden="true">а</span></div>
     </div></section>
 
-    <section class="try-section section" id="tryon" aria-labelledby="try-title"><div class="container"><div class="section-heading reveal"><p class="eyebrow">Примерка</p><h2 id="try-title">Примерьте свой текст</h2></div>
-      <div class="try-layout reveal"><form id="try-form" class="text-editor ym-hide-content ym-disable-keys"><h3>Ваш текст</h3><label for="preview-pair">Шрифтовая пара</label><select id="preview-pair"></select><label for="headline-input">Заголовок</label><input id="headline-input" value="Северный ветер" maxlength="100" class="ym-hide-content ym-disable-keys"><label for="body-input">Основной текст</label><textarea id="body-input" rows="3" maxlength="600" class="ym-hide-content ym-disable-keys">Утром мы вышли к заливу. За водой виднелись горы.</textarea><div class="size-control"><label for="font-size">Размер заголовка</label><output id="font-size-value" for="font-size">72 px</output><input id="font-size" type="range" min="32" max="100" value="72"></div><button class="button button-blue" type="submit">Примерить текст <span aria-hidden="true">↗</span></button></form>
-        <div class="preview dark" id="preview" tabindex="-1"><div class="preview-top"><span id="preview-label">Prata + Onest</span><button class="preview-theme" id="preview-theme" aria-label="Включить светлый фон примерки" title="Сменить фон">◐</button></div><div class="preview-type"><p class="preview-head" id="preview-head">Северный ветер</p><p class="preview-body" id="preview-body">Утром мы вышли к заливу. За водой виднелись горы.</p></div><div class="preview-bottom"><button class="text-button light-text" id="next-preview">Следующая пара <span aria-hidden="true">→</span></button><a href="#licenses">Лицензии <span aria-hidden="true">↗</span></a></div></div>
+    <section class="try-section section" id="tryon" aria-labelledby="try-title"><div class="container"><div class="section-heading reveal"><h2 id="try-title">Примерьте свой текст</h2></div>
+      <div class="try-layout reveal"><form id="try-form" class="text-editor ym-hide-content ym-disable-keys"><h3>Ваш текст</h3><label for="preview-pair">Шрифтовая пара</label><select id="preview-pair"></select><label for="headline-input">Заголовок</label><input id="headline-input" value="Северный ветер" maxlength="100" class="ym-hide-content ym-disable-keys"><label for="body-input">Основной текст</label><textarea id="body-input" rows="3" maxlength="600" class="ym-hide-content ym-disable-keys">Утром мы вышли к заливу. За водой виднелись горы.</textarea><div class="size-control"><label for="font-size">Размер заголовка</label><output id="font-size-value" for="font-size">72 px</output><input id="font-size" type="range" min="32" max="100" value="72"></div><button class="button button-blue" type="submit">Примерить текст</button></form>
+        <div class="preview dark" id="preview" tabindex="-1"><div class="preview-top"><span id="preview-label">Prata + Onest</span><button class="preview-theme" id="preview-theme" aria-label="Включить светлый фон примерки" title="Сменить фон">◐</button></div><div class="preview-type"><p class="preview-head" id="preview-head">Северный ветер</p><p class="preview-body" id="preview-body">Утром мы вышли к заливу. За водой виднелись горы.</p></div><div class="preview-bottom"><button class="text-button light-text" id="next-preview">Следующая пара</button><a href="#licenses">Лицензии</a></div></div>
       </div><p class="try-note" id="preview-status" aria-live="polite">Проверьте сочетание на своём тексте перед скачиванием.</p>
     </div></section>
 
-    <section class="why-section section" id="why" aria-labelledby="why-title"><div class="container why-layout"><div class="why-art art-panel reveal"><img src="./assets/images/rocks.png" alt="Ледник среди тёмных скал" loading="lazy" width="1024" height="1536"><span class="art-letter" id="why-letter" aria-hidden="true">Аа</span></div><div class="why-content"><div class="section-heading reveal"><p class="eyebrow">Почему пара работает</p><h2 id="why-title">Контраст<br>со смыслом</h2></div><div class="reason reveal"><h3 id="why-head-title">Prata в заголовке</h3><p id="why-head">Тонкие засечки подчёркивают ритм крупных букв.</p></div><div class="reason reveal"><h3 id="why-body-title">Onest в основном тексте</h3><p id="why-body">Открытые формы букв легко различить в абзаце.</p></div><div class="reason reveal"><h3>Вместе</h3><p id="why-together">Выразительный заголовок и спокойный текст создают ясную иерархию.</p></div></div></div></section>
+    <section class="why-section section" id="why" aria-labelledby="why-title"><div class="container why-layout"><div class="why-art art-panel reveal"><img src="./assets/images/rocks.png" alt="Ледник среди тёмных скал" loading="lazy" width="1024" height="1536"><span class="art-letter" id="why-letter" aria-hidden="true">Аа</span><p id="why-sample"></p></div><div class="why-content"><div class="section-heading reveal"><p class="eyebrow">Почему пара работает</p><h2 id="why-title">Контраст<br>со смыслом</h2></div><div class="reason reveal"><h3 id="why-head-title">Prata в заголовке</h3><p id="why-head">Тонкие засечки подчёркивают ритм крупных букв.</p></div><div class="reason reveal"><h3 id="why-body-title">Onest в основном тексте</h3><p id="why-body">Открытые формы букв легко различить в абзаце.</p></div><div class="reason reveal"><h3>Вместе</h3><p id="why-together">Выразительный заголовок и спокойный текст создают ясную иерархию.</p></div></div></div></section>
 
-    <section class="language-section section dark" aria-labelledby="language-title"><img class="language-image" src="./assets/images/ice.png" alt="" loading="lazy" width="1024" height="1536"><div class="language-shade"></div><div class="container"><div class="section-heading reveal"><p class="eyebrow">Язык и характер</p><h2 id="language-title">Кириллица —<br>часть характера</h2></div><p class="cyrillic-sample reveal" id="cyrillic-sample">Аа Бб Дд Жж Яя</p><p class="latin-sample reveal" id="latin-sample">Aa Bb Dd · 0123456789</p><p class="language-note reveal">Все пары в подборке поддерживают русский и английский языки.</p></div></section>
+    <div class="language-section reveal" aria-hidden="true"><img class="language-image" src="./assets/images/rocks.png" alt="" loading="lazy"></div>
 
     <section class="license-section section" id="licenses" aria-labelledby="license-title"><div class="container"><div class="section-heading reveal"><p class="eyebrow">Лицензии</p><h2 id="license-title">Условия использования</h2></div><div class="license-grid" id="license-cards"></div><p class="license-note">В подборке — шрифты с открытыми лицензиями. Ссылка ведёт к источнику: там можно скачать семейство и прочитать полные условия.</p></div></section>
 
     <section class="faq-section section dark" id="faq" aria-labelledby="faq-title"><div class="container"><h2 id="faq-title" class="reveal">Остались вопросы?</h2><div class="faq-list">
-      <details class="faq-item reveal"><summary>Нужно ли заполнять все параметры?<span aria-hidden="true">+</span></summary><p>Нет. Можно сразу выбрать готовую пару. Если хотите сузить выбор, раскройте параметры и ответьте только на нужные вопросы. Подходящие сочетания появятся первыми.</p></details>
+      <details class="faq-item reveal"><summary>Нужно ли заполнять все параметры?<span aria-hidden="true">+</span></summary><p>Нет. Можно сразу выбрать готовую пару. Если хотите сузить выбор, нажмите «Подобрать по назначению». В каждом вопросе можно выбрать нейтральный вариант.</p></details>
       <details class="faq-item reveal"><summary>Как проверить пару в своём макете?<span aria-hidden="true">+</span></summary><p>Выберите пару, вставьте свои заголовок и текст в примерку. Затем откройте источники шрифтов в разделе «Лицензии», скачайте их и проверьте композицию в своём проекте — с реальными размерами и длиной строк.</p></details>
       <details class="faq-item reveal"><summary>Можно ли использовать шрифты в рекламе?<span aria-hidden="true">+</span></summary><p>Шрифты этой подборки доступны для коммерческого использования по открытым лицензиям. У каждого есть ссылка на источник и файл лицензии. Условия распространения и изменения шрифта смотрите в его лицензии.</p></details>
       <details class="faq-item reveal"><summary>Нужна ли регистрация?<span aria-hidden="true">+</span></summary><p>Подбор и примерка доступны без регистрации. Окно входа — демонстрация интерфейса: номер не сохраняется и не отправляется, SMS не приходит.</p></details>
-    </div><a class="button button-blue reveal" href="#pairs">Подобрать пару <span aria-hidden="true">↗</span></a><footer class="footer"><a class="wordmark" href="#top">шрифт по делу</a><span>Выбор начинается с смысла.</span><button type="button" class="analytics-settings" id="analytics-settings" hidden>Настройки аналитики</button><a href="#top" class="back-top">Наверх ↑</a></footer></div></section>
+    </div><a class="button button-blue reveal" href="#pairs">Подобрать пару</a></div></section>
   </main>
+  <footer class="dark"><div class="container footer">
+    <div><a class="wordmark" href="#top">Шрифт по делу</a><p>Подбор и примерка шрифтовых пар с кириллицей.</p></div>
+    <nav aria-label="Разделы сайта"><a href="#pairs">Подбор</a><a href="#catalog">Каталог</a><a href="#tryon">Примерка</a><a href="#licenses">Лицензии</a></nav>
+    <nav aria-label="Социальные сети"><a href="https://t.me/shrift_po_delu">Telegram</a><a href="https://vk.ru/shrift_po_delu">ВКонтакте</a><a href="https://dzen.ru/shrift_po_delu">Дзен</a></nav>
+    <div class="credits"><span>© Кристина Шпринц</span><button type="button" class="analytics-settings" id="analytics-settings" hidden>Настройки аналитики</button><a href="#top">Наверх</a></div>
+  </div></footer>
   <dialog class="auth-dialog ym-hide-content ym-disable-keys" id="auth-dialog" aria-labelledby="auth-title" aria-describedby="auth-disclaimer"><div class="auth-cover"><img src="./assets/images/ice.png" alt="" width="1024" height="1536"><span aria-hidden="true">Ш</span></div><button class="auth-close" id="auth-close" aria-label="Закрыть окно входа">×</button><div class="auth-content"><h2 id="auth-title">Вход по телефону</h2><form id="auth-form" novalidate><label for="auth-phone">Номер телефона</label><input id="auth-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+7 (___) ___-__-__" maxlength="24" aria-describedby="phone-error auth-disclaimer" class="ym-hide-content ym-disable-keys"><p class="field-error" id="phone-error" aria-live="polite"></p><button class="button button-blue" type="submit">Продолжить</button></form><div id="auth-success" hidden><p>Демонстрация входа завершена.<br>Можно вернуться к подбору шрифтов.</p><button class="button button-blue" id="auth-done">К подбору шрифтов</button></div><p class="auth-disclaimer" id="auth-disclaimer"><strong>Это демоверсия.</strong> Номер телефона<br>не сохраняется и не отправляется.</p></div></dialog>
   <aside class="analytics-notice" id="analytics-notice" aria-label="Настройки веб-аналитики" hidden>
     <p>Яндекс.Метрика помогает нам понять, откуда приходят посетители сайта. Аналитика необязательна. Текст примерки и номер из демовхода не передаются.</p>

@@ -4,7 +4,7 @@ const $ = selector => document.querySelector(selector);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const smooth = () => reduceMotion.matches ? 'instant' : 'smooth';
 const carousel=$('#pair-carousel'),track=$('#pair-track');
-let orderedPairs=[...pairs],activeIndex=0,selectedPair=pairs[0],role='',suppressClick=false;
+let orderedPairs=[...pairs],activeIndex=0,selectedPair=pairs[0],suppressClick=false;
 const uniqueFonts=[...new Set(pairs.flatMap(p=>[p.head,p.body]))];
 const el=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n;};
 const fontSlug=name=>name.toLowerCase().replaceAll(' ','');
@@ -16,8 +16,6 @@ function renderCards(startIndex=0){
     card.setAttribute('role','group');card.setAttribute('aria-roledescription','карточка');card.setAttribute('aria-label',`${index+1} из ${pairs.length}: ${pair.head} и ${pair.body}`);
     card.style.setProperty('--head-font',`'${pair.head}'`);card.style.setProperty('--body-font',`'${pair.body}'`);
     card.dataset.wide=String(['Unbounded','Montserrat Alternates','Russo One'].includes(pair.head));
-    if(role==='Только основной текст')card.classList.add('role-body');
-    if(role==='Только заголовок')card.classList.add('role-heading');
     const top=el('div','card-top');top.append(el('span','',pair.label),el('span','',String(pairs.findIndex(p=>p.id===pair.id)+1).padStart(2,'0')));
     const button=el('button','button button-dark','Примерить пару');button.type='button';button.setAttribute('aria-label',`Примерить ${pair.head} и ${pair.body}`);
     button.addEventListener('click',()=>{if(suppressClick)return;selectPair(pair.id);$('#tryon').scrollIntoView({behavior:smooth()});});
@@ -45,56 +43,185 @@ function updateCarousel(){
   [...track.children].forEach((card,i)=>card.classList.toggle('is-active',i===activeIndex));
   $('#pair-counter').textContent=`${String(activeIndex+1).padStart(2,'0')} / ${orderedPairs.length}`;
   $('#pair-progress').style.transform=`scaleX(${(activeIndex+1)/orderedPairs.length})`;
-  $('#pair-prev').disabled=activeIndex===0;$('#pair-next').disabled=activeIndex===orderedPairs.length-1;
 }
 let carouselFrame=0;
 carousel.addEventListener('scroll',()=>{if(!carouselFrame)carouselFrame=requestAnimationFrame(()=>{updateCarousel();carouselFrame=0;});},{passive:true});
-$('#pair-prev').addEventListener('click',()=>goToCard(activeIndex-1));$('#pair-next').addEventListener('click',()=>goToCard(activeIndex+1));
-carousel.addEventListener('keydown',event=>{if(event.target!==carousel)return;const keys={ArrowRight:activeIndex+1,ArrowLeft:activeIndex-1,Home:0,End:orderedPairs.length-1};if(event.key in keys){event.preventDefault();goToCard(keys[event.key]);}});
-// Vertical wheel advances only when the pointer is over the actual carousel.
-// At either end normal page scrolling resumes; trackpad horizontal scroll stays native.
-let lastWheel=0;
-carousel.addEventListener('wheel',event=>{
-  if(event.ctrlKey||Math.abs(event.deltaX)>Math.abs(event.deltaY)||Math.abs(event.deltaY)<3)return;
-  const direction=Math.sign(event.deltaY),canMove=direction>0?activeIndex<orderedPairs.length-1:activeIndex>0;
-  if(!canMove)return;
-  event.preventDefault();const now=performance.now();if(now-lastWheel>380){lastWheel=now;goToCard(activeIndex+direction);}
-},{passive:false});
+carousel.addEventListener('keydown',event=>{const keys={ArrowRight:activeIndex+1,ArrowLeft:activeIndex-1,Home:0,End:orderedPairs.length-1};if(event.key in keys){event.preventDefault();goToCard(keys[event.key]);}});
+// Leave vertical scrolling to the page, including over the carousel.
+track.addEventListener('click', event => {
+  const card = event.target.closest('.pair-card');
+  if (card && !suppressClick && !event.target.closest('button')) goToCard([...track.children].indexOf(card));
+});
 let drag=null;
 carousel.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse'||event.button!==0)return;drag={x:event.clientX,left:carousel.scrollLeft,id:event.pointerId,moved:false};suppressClick=false;});
 carousel.addEventListener('pointermove',event=>{if(!drag)return;const delta=event.clientX-drag.x;if(Math.abs(delta)>6){drag.moved=true;suppressClick=true;carousel.classList.add('dragging');carousel.setPointerCapture(event.pointerId);carousel.scrollLeft=drag.left-delta;}});
-const finishDrag=()=>{if(!drag)return;const moved=drag.moved;drag=null;carousel.classList.remove('dragging');if(moved){goToCard(activeIndex);setTimeout(()=>{suppressClick=false;},0);}};
+const finishDrag=()=>{if(!drag)return;const moved=drag.moved;drag=null;carousel.classList.remove('dragging');if(moved){updateCarousel();goToCard(activeIndex);setTimeout(()=>{suppressClick=false;},0);}};
 carousel.addEventListener('pointerup',finishDrag);carousel.addEventListener('pointercancel',finishDrag);
 new ResizeObserver(()=>{goToCard(activeIndex,false);updateCarousel();}).observe(carousel);
 
-$('#filter-form').addEventListener('submit',event=>{
-  event.preventDefault();const filters=Object.fromEntries(new FormData(event.currentTarget));role=filters.role;orderedPairs=rankPairs(filters);renderCards();
-  const selected=Object.values(filters).filter(Boolean);const countLabel=selected.length===1?'параметр':selected.length<5?'параметра':'параметров';$('#filter-summary').textContent=selected.length?`${selected.length} ${countLabel}`:'Необязательно';
-  const matches=orderedPairs[0].reasons?.filter(x=>x!==role)||[];
-  $('#selection-note').textContent=selected.length?(matches.length?`Сначала сочетания по параметрам: ${matches.join(' · ')}. Все 15 пар доступны.`:'Точного совпадения нет. Попробуйте ближайшие сочетания или измените параметры.'):'Листайте сочетания. Центральная карточка — в фокусе.';
-  $('#parameters').open=false;carousel.focus({preventScroll:true});carousel.scrollIntoView({behavior:smooth(),block:'center'});
-});
-$('#filter-form').addEventListener('reset',()=>{role='';orderedPairs=[...pairs];renderCards();$('#filter-summary').textContent='Необязательно';$('#selection-note').textContent='Параметры сброшены. В подборке все 15 пар.';});
+const questions = [
+  [
+    "project",
+    "Для какого проекта?",
+    [
+      "Любой проект",
+      "Плакат",
+      "Сайт",
+      "Презентация",
+      "Журнал",
+      "Бренд"
+    ]
+  ],
+  [
+    "mood",
+    "Какое настроение?",
+    [
+      "Любое настроение",
+      "Спокойное",
+      "Серьёзное",
+      "Игривое",
+      "Смелое",
+      "Элегантное"
+    ]
+  ],
+  [
+    "role",
+    "Где будет работать шрифт?",
+    [
+      "Заголовок и основной текст",
+      "Только заголовок",
+      "Только основной текст"
+    ]
+  ],
+  [
+    "shape",
+    "Какой характер букв ближе?",
+    [
+      "Любая форма",
+      "С засечками",
+      "Без засечек",
+      "Рукописный"
+    ]
+  ],
+  [
+    "contrast",
+    "Какой контраст нужен?",
+    [
+      "Любой контраст",
+      "Выраженный",
+      "Мягкий"
+    ]
+  ],
+  [
+    "audience",
+    "Для кого проект?",
+    [
+      "Любая аудитория",
+      "Широкая",
+      "Молодёжная",
+      "Взрослая"
+    ]
+  ]
+];
+const wizard = $('#wizard'), options = $('#options'), next = $('#next');
+const answers = {};
+let step = 0;
+function drawStep() {
+  const done = step === questions.length;
+  const title = $('#question');
+  options.replaceChildren();
+  $('#progress').textContent = done ? 'Результаты подбора' : `Вопрос ${step+1} из ${questions.length}`;
+  $('.meter div').style.width = (done ? 100 : (step+1)*100/questions.length)+'%';
+  next.textContent = done ? 'Начать заново' : step===5 ? 'Показать пары' : 'Далее';
+  next.disabled = false;
+  options.classList.toggle('results',done);
+  if (done) {
+    title.textContent = 'Подходящие пары';
+    const filters = Object.fromEntries(questions.map(([key,,values])=>[key,values[answers[key]] || '']));
+    rankPairs(filters).slice(0,3).forEach(pair=>{
+      const item = el('button','result');
+      const heading = el('span','result-title',pair.title.replace('\n',' '));
+      const body = el('span','result-copy',pair.text);
+      heading.style.fontFamily=pair.head;
+      body.style.fontFamily=pair.body;
+      const name=el('span','result-name',pair.head+' + '+pair.body);
+      item.append(name);
+      if(filters.role!=='Только основной текст')item.append(heading);
+      if(filters.role!=='Только заголовок')item.append(body);
+      item.append(el('span','result-action','Примерить пару'));
+      item.onclick=()=>{
+        selectPair(pair.id);
+        wizard.close('try');
+      };
+      options.append(item);
+    });
+  } else {
+    const [key,label,values]=questions[step];
+    title.textContent=label;
+    next.disabled=answers[key]===undefined;
+    values.forEach((value,i)=>{
+      const tile=el('button','choice',value);
+      tile.setAttribute('aria-pressed',String(answers[key]===i));
+      tile.onclick=()=>{
+        answers[key]=i;
+        for(const other of options.children)other.setAttribute('aria-pressed',String(other===tile));
+        next.disabled=false;
+      };
+      options.append(tile);
+    });
+  }
+  wizard.scrollTop=0;
+  title.focus({preventScroll:true});
+  if (!reduceMotion.matches) $('#stage').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
+}
+$('#start').onclick=()=>{
+  wizard.returnValue='';
+  document.body.classList.add('modal-open');
+  wizard.showModal();
+  drawStep();
+};
+$('#dismiss').onclick=()=>wizard.close();
+$('#back').onclick=()=>{
+  if (!step) return wizard.close();
+  step--;
+  drawStep();
+};
+next.onclick=()=>{
+  if(step===questions.length){
+    step=0;
+    for(const key in answers)delete answers[key];
+  } else step++;
+  drawStep();
+};
+wizard.onclose=()=>{
+  document.body.classList.remove('modal-open');
+  const tryPair=wizard.returnValue==='try';
+  (tryPair?$('#preview-pair'):$('#start')).focus({preventScroll:true});
+  if(tryPair)$('#tryon').scrollIntoView({behavior:smooth()});
+};
 
-function renderCatalog(showAll=false){
+let showAll=false;
+function renderCatalog(){
   const query=$('#font-search').value.trim().toLocaleLowerCase('ru');
   const matching=uniqueFonts.filter(name=>name.toLocaleLowerCase('ru').includes(query));
   const names=query||showAll?matching:['Yeseva One','Lora','Golos Text'];
   const list=$('#catalog-results');list.replaceChildren();
   names.forEach(name=>{const row=el('div','catalog-row'),title=el('span','font-name',name);title.style.fontFamily=`'${name}'`;const button=el('button','','Примерить');button.setAttribute('aria-label',`Примерить шрифт ${name}`);button.addEventListener('click',()=>{selectPair(pairs.find(p=>p.head===name||p.body===name).id);$('#tryon').scrollIntoView({behavior:smooth()});});row.append(title,button);list.append(row);});
   if(!names.length){list.append(el('p','catalog-empty','Такого шрифта пока нет. Попробуйте другое название или выберите готовую пару.'));}
-  $('#catalog-more').hidden=!!query||showAll;
-  $('#search-status').textContent=query?`Найдено: ${matching.length}`:showAll?'30 шрифтов с кириллицей и латиницей':'Попробуйте Yeseva One, Lora или Golos Text';
+  $('#catalog-more').hidden=!!query;
+  $('#catalog-more').textContent=showAll?'Свернуть список':'Показать все 30 шрифтов';
+  $('#catalog-more').setAttribute('aria-expanded',String(showAll));
+  $('#search-status').textContent=query?`Найдено: ${matching.length}`:'';
 }
-$('#search-form').addEventListener('submit',event=>{event.preventDefault();renderCatalog(true);});
-$('#font-search').addEventListener('input',()=>renderCatalog());$('#catalog-more').addEventListener('click',()=>renderCatalog(true));
+$('#search-form').addEventListener('submit',event=>{event.preventDefault();if(!$('#font-search').value.trim())showAll=true;renderCatalog();});
+$('#font-search').addEventListener('input',()=>renderCatalog());$('#catalog-more').addEventListener('click',()=>{showAll=!showAll;renderCatalog();if(!showAll)$('#catalog-title').scrollIntoView({behavior:'instant'});});
 
 function updateLicenses(pair){
   $('#license-cards').replaceChildren();
   [pair.head,pair.body].forEach(name=>{
-    const card=el('article','license-card'),title=el('h3','',name);title.style.fontFamily=`'${name}'`;
+    const card=el('article','license-card'),title=el('h3','',name);
     const text=el('p','','Бесплатно для личных и коммерческих проектов.');
-    const link=el('a','button button-dark','Открыть в Google Fonts ↗');link.href=fontUrl(name);link.target='_blank';link.rel='noopener noreferrer';
+    const link=el('a','button button-dark','Открыть в Google Fonts');link.href=fontUrl(name);link.target='_blank';link.rel='noopener noreferrer';
     const meta=el('div','license-meta'),license=name==='Ubuntu'?'Ubuntu Font Licence':'SIL Open Font License 1.1';
     const source=el('a','','Текст лицензии');source.href=`./assets/fonts/LICENSE-${fontSlug(name)}.txt`;source.target='_blank';source.rel='noopener';meta.append(el('span','',license),source);
     card.append(title,text,link,meta);$('#license-cards').append(card);
@@ -107,10 +234,12 @@ function selectPair(id){
   $('#preview-body').style.fontFamily=`'${selectedPair.body}'`;
   $('#why-head-title').textContent=`${selectedPair.head} в заголовке`;$('#why-body-title').textContent=`${selectedPair.body} в основном тексте`;
   $('#why-head').textContent=selectedPair.headWhy;$('#why-body').textContent=selectedPair.bodyWhy;$('#why-together').textContent=selectedPair.why;
-  $('#why-letter').style.fontFamily=`'${selectedPair.head}'`;$('#cyrillic-sample').style.fontFamily=`'${selectedPair.head}'`;$('#latin-sample').style.fontFamily=`'${selectedPair.body}'`;
-  updateLicenses(selectedPair);applyText(false);$('#preview-status').textContent=`Выбрана пара ${selectedPair.head} + ${selectedPair.body}. Ваш текст сохранён в полях примерки.`;
+  $('#why-letter').style.fontFamily=`'${selectedPair.head}'`;
+  $('#why-sample').style.fontFamily=selectedPair.body;
+  $('#why-sample').textContent=selectedPair.text;
+  updateLicenses(selectedPair);applyText(false);$('#preview-status').textContent=`Выбрана пара ${selectedPair.head} + ${selectedPair.body}.`;
 }
-function updateSize(){const px=Number($('#font-size').value);$('#font-size-value').textContent=`${px} px`;$('#preview-head').style.fontSize=`clamp(28px, ${px/14.4}vw, ${px}px)`;if(innerWidth<701)$('#preview-head').style.fontSize=`${Math.round(px*.64)}px`;}
+function updateSize(){const px=Number($('#font-size').value);$('#font-size-value').textContent=px+' px';$('#preview-head').style.fontSize=px+'px';}
 function applyText(announce=true){
   $('#preview-head').textContent=$('#headline-input').value||'Ваш заголовок';$('#preview-body').textContent=$('#body-input').value||'Ваш основной текст';updateSize();
   if(!reduceMotion.matches){const box=$('.preview-type');box.classList.remove('preview-flash');void box.offsetWidth;box.classList.add('preview-flash');}
@@ -159,3 +288,19 @@ document.querySelectorAll('.reveal').forEach(node=>observer.observe(node));
 reduceMotion.addEventListener('change',()=>{document.body.classList.toggle('motion-enabled',!reduceMotion.matches);updateScroll();});
 
 renderCards(1);renderCatalog();selectPair(pairs[0].id);updateScroll();
+
+// Align the ink of the capital to the lowercase у, independent of font metrics.
+const measure = document.createElement('canvas').getContext('2d');
+function inkOffset(node, glyph) {
+  const style = getComputedStyle(node);
+  measure.font = style.fontSize+' '+style.fontFamily;
+  const m = measure.measureText(glyph);
+  return (parseFloat(style.lineHeight)+m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2-m.actualBoundingBoxAscent;
+}
+function alignLetter(){
+  const title=$('#hero-title'), letter=$('.hero-letter');
+  const top=$('.hero-content').offsetTop+title.offsetTop+parseFloat(getComputedStyle(title).lineHeight);
+  letter.style.setProperty('--align',top+inkOffset(title,'у')-inkOffset(letter,'Ш')+'px');
+}
+document.fonts.ready.then(alignLetter);
+addEventListener('resize',alignLetter);

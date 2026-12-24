@@ -45,7 +45,7 @@ function setChoice(value) {
     if (stored) location.reload();
     else window.ym(counter, 'destruct');
   }
-  if (document.activeElement === allow || document.activeElement === deny) settings.focus();
+  if (document.activeElement === allow || document.activeElement === deny) settings.focus({preventScroll:true});
 }
 
 settings.hidden = false;
