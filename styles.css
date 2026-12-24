@@ -529,3 +529,65 @@ button,summary,label,select,.nav,.mobile-nav,.hero-bottom,.footer nav,.card-name
 @media(max-width:365px){.header{gap:6px}.wordmark{font-size:21px}.login-trigger{font-size:16px}}
 .license-card,.why-content{min-width:0}
 #preview-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+
+/* Section entrances use independent transforms to retain scroll snap and hover. */
+@media (prefers-reduced-motion:no-preference){
+  .steps .step:nth-child(2),.footer nav:first-of-type,.result:nth-child(2){--delay:85ms}
+  .steps .step:nth-child(3),.footer nav:last-of-type,.result:nth-child(3){--delay:170ms}
+  .motion-enabled .step.reveal,.motion-enabled .faq-item.reveal{
+    transition:none;transform:none
+  }
+  .step.is-visible{
+    animation:step-in .68s var(--ease) var(--delay,0s) backwards
+  }
+  .step.is-visible .step-number{animation:number-in .72s var(--ease) var(--delay,0s) backwards}
+  .pair-section .section-heading.is-visible h2{animation:title-in .86s var(--ease) backwards}
+  .carousel.is-visible .pair-card:nth-child(-n+4){
+    animation:card-in .74s var(--ease) 100ms backwards
+  }
+  .carousel.is-visible .pair-card:nth-child(2){animation-delay:0s}
+  .carousel.is-visible .pair-card:first-child{--side:-18px}
+  .carousel.is-visible .pair-card:nth-child(n+3){--side:18px}
+  .catalog-results.is-visible:not(.entered) .catalog-row:nth-child(-n+3){
+    animation:row-in .58s var(--ease) var(--delay,0s) backwards
+  }
+  .catalog-row:nth-child(2),.faq-item:nth-child(2){--delay:70ms}
+  .catalog-row:nth-child(3),.faq-item:nth-child(3){--delay:140ms}
+  .faq-item:nth-child(4){--delay:210ms}
+  .result{animation:card-in .52s var(--ease) var(--delay,0s) backwards}
+  .license-grid.is-visible:not(.entered) .license-card{
+    animation:license-in .76s var(--ease) var(--delay,0s) backwards
+  }
+  .license-card + .license-card{--direction:1;--delay:90ms}
+  .faq-item.is-visible{animation:row-in .55s var(--ease) var(--delay,0s) backwards}
+  .footer.is-visible > *{animation:step-in .64s var(--ease) var(--delay,0s) backwards}
+  .footer .credits{--delay:220ms}
+  :is(.step,.faq-item,.result,.pair-card,.license-card,.catalog-row,.footer > *):focus-within{
+    animation:none!important;opacity:1!important
+  }
+}
+@keyframes step-in{
+  from{opacity:0;translate:0 24px;scale:.97}
+  to{opacity:1;translate:0 0;scale:1}
+}
+@keyframes number-in{
+  from{opacity:0;letter-spacing:.35em;translate:0 -10px}
+  to{opacity:1;letter-spacing:normal;translate:0 0}
+}
+@keyframes title-in{
+  from{clip-path:inset(0 0 100%);translate:0 12px}
+  to{clip-path:inset(-12%);translate:0 0}
+}
+@keyframes card-in{
+  0%{opacity:0;translate:var(--side,0px) 32px;scale:.94}
+  70%{translate:0 -3px;scale:1}
+  100%{translate:0 0;scale:1}
+}
+@keyframes row-in{
+  from{opacity:0;translate:-16px 0;clip-path:inset(0 100% 0 0)}
+  to{opacity:1;translate:0 0;clip-path:inset(0)}
+}
+@keyframes license-in{
+  from{opacity:0;translate:calc(var(--direction,-1) * 16px) 22px;scale:.96}
+  to{opacity:1;translate:0 0;scale:1}
+}

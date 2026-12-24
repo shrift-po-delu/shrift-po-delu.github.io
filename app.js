@@ -205,7 +205,9 @@ function renderCatalog(){
   const query=$('#font-search').value.trim().toLocaleLowerCase('ru');
   const matching=uniqueFonts.filter(name=>name.toLocaleLowerCase('ru').includes(query));
   const names=query||showAll?matching:['Yeseva One','Lora','Golos Text'];
-  const list=$('#catalog-results');list.replaceChildren();
+  const list=$('#catalog-results');
+  if(list.classList.contains('is-visible')) list.classList.add('entered');
+  list.replaceChildren();
   names.forEach(name=>{const row=el('div','catalog-row'),title=el('span','font-name',name);title.style.fontFamily=`'${name}'`;const button=el('button','','Примерить');button.setAttribute('aria-label',`Примерить шрифт ${name}`);button.addEventListener('click',()=>{selectPair(pairs.find(p=>p.head===name||p.body===name).id);$('#tryon').scrollIntoView({behavior:smooth()});});row.append(title,button);list.append(row);});
   if(!names.length){list.append(el('p','catalog-empty','Такого шрифта пока нет. Попробуйте другое название или выберите готовую пару.'));}
   $('#catalog-more').hidden=!!query;
@@ -217,7 +219,9 @@ $('#search-form').addEventListener('submit',event=>{event.preventDefault();if(!$
 $('#font-search').addEventListener('input',()=>renderCatalog());$('#catalog-more').addEventListener('click',()=>{showAll=!showAll;renderCatalog();if(!showAll)$('#catalog-title').scrollIntoView({behavior:'instant'});});
 
 function updateLicenses(pair){
-  $('#license-cards').replaceChildren();
+  const grid=$('#license-cards');
+  if(grid.classList.contains('is-visible')) grid.classList.add('entered');
+  grid.replaceChildren();
   [pair.head,pair.body].forEach(name=>{
     const card=el('article','license-card'),title=el('h3','',name);
     const text=el('p','','Бесплатно для личных и коммерческих проектов.');
@@ -287,7 +291,7 @@ addEventListener('scroll',()=>{if(!pageFrame)pageFrame=requestAnimationFrame(upd
 addEventListener('resize',()=>{updateSize();if(innerWidth>700){$('#mobile-nav').hidden=true;menuToggle.setAttribute('aria-expanded','false');}updateScroll();},{passive:true});
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.08,rootMargin:'0px 0px -24px 0px'});
 if(!reduceMotion.matches)document.body.classList.add('motion-enabled');
-document.querySelectorAll('.reveal').forEach(node=>observer.observe(node));
+document.querySelectorAll('.reveal, .motion-group').forEach(node=>observer.observe(node));
 reduceMotion.addEventListener('change',()=>{document.body.classList.toggle('motion-enabled',!reduceMotion.matches);updateScroll();});
 
 
